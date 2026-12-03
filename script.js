@@ -94,14 +94,15 @@
 
   if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
 
   // Hero entrance: the name, details, and research focus arrive in sequence.
   const hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
   hero.from('.hero-in', {
     y: 24,
     opacity: 0,
-    duration: 0.85,
-    stagger: 0.14,
+    duration: isMobile ? 1.15 : 0.85,
+    stagger: isMobile ? 0.2 : 0.14,
     clearProps: 'all'
   });
   hero.from('.aside-rule', { scaleX: 0, duration: 0.6 }, '-=0.25');
@@ -121,7 +122,7 @@
       x: 0,
       opacity: 1,
       clipPath: 'inset(0% 0% 0% 0%)',
-      duration: 0.82,
+      duration: isMobile ? 1.2 : 0.82,
       ease: 'power2.out'
     }
   });
@@ -174,7 +175,7 @@
         trigger: number.closest('.section'),
         start: 'top bottom',
         end: 'bottom top',
-        scrub: 0.5
+        scrub: isMobile ? 0.9 : 0.5
       }
     });
   });
@@ -188,7 +189,7 @@
       trigger: '.research-section',
       start: 'top bottom',
       end: 'bottom top',
-      scrub: 0.6
+      scrub: isMobile ? 1 : 0.6
     }
   });
 
